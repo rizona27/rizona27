@@ -17,9 +17,9 @@
 <!-- ============ Tech Garden ============ -->
 <div align="center">
 
-<img src="chips/label-2.svg" alt="LANGUAGES" /> <img src="chips/Python.svg" alt="Python" /> <img src="chips/TypeScript.svg" alt="TypeScript" /> <img src="chips/JavaScript.svg" alt="JavaScript" /> <img src="chips/HTML5.svg" alt="HTML5" />
+<img src="chips/label-2.svg" alt="语言" /> <img src="chips/Python.svg" alt="Python" /> <img src="chips/TypeScript.svg" alt="TypeScript" /> <img src="chips/JavaScript.svg" alt="JavaScript" /> <img src="chips/HTML5.svg" alt="HTML5" />
 <br/>
-<img src="chips/label-3.svg" alt="DEV OPS" /> <img src="chips/Docker.svg" alt="Docker" /> <img src="chips/Git.svg" alt="Git" /> <img src="chips/Linux.svg" alt="Linux" /> <img src="chips/VSCode.svg" alt="VS Code" /> <img src="chips/GitHub.svg" alt="GitHub" />
+<img src="chips/label-3.svg" alt="运维" /> <img src="chips/Docker.svg" alt="Docker" /> <img src="chips/Git.svg" alt="Git" /> <img src="chips/Linux.svg" alt="Linux" /> <img src="chips/VSCode.svg" alt="VS Code" /> <img src="chips/GitHub.svg" alt="GitHub" />
 
 </div>
 

@@ -22,6 +22,10 @@ CYC = 'dur="75s" begin="-8s" repeatCount="indefinite"'  # master cat cycle
 C = "#3B2F2A"
 PEACH = "#FBC7B3"
 
+# Sky caption labels: weather & season in Chinese, location code stays "SZ"
+WEATHER_ZH = {"clear": "晴", "clouds": "多云", "rain": "雨", "snow": "雪", "fog": "雾", "storm": "雷暴"}
+SEASON_ZH = {"spring": "春", "summer": "夏", "autumn": "秋", "winter": "冬"}
+
 # ---------------- night support ----------------
 NIGHT_MAP = {
     "#E8603C": "#FF7A50", "#E2542F": "#F4694A", "#F4795B": "#FF9075",
@@ -583,7 +587,7 @@ def gen_sky(w, s):
     base.append(weather_layer(w, rnd, H))
     if s in ("spring", "summer") and w in ("clear", "clouds"):
         base.append(butterfly_patrol("M880 30 C700 60 560 5 420 40 C300 68 160 15 20 38 C160 62 340 20 520 50 C680 72 800 45 880 30", 15))
-    base.append(f'<text x="893" y="64" text-anchor="end" font-size="9" letter-spacing="1.5" fill="#8b949e">{w.upper()} · {s.upper()} · SZ</text>')
+    base.append(f'<text x="893" y="64" text-anchor="end" font-size="10.5" letter-spacing="1.5" fill="#8b949e">{WEATHER_ZH[w]} · {SEASON_ZH[s]} · SZ</text>')
 
     def wrap(inner):
         return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" width="900" height="70" '
@@ -704,13 +708,13 @@ def gen_footer(w, s):
     if s == "winter" or w == "snow":
         p.append(snow_anim(random.Random(f"fsnow-{s}"), 140))
 
-    # "Thanks for visiting" text
+    # "感谢来访" text
     p.append('<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2s" dur="0.8s" fill="freeze"/>'
-             '<text x="450" y="198" text-anchor="middle" font-size="12" letter-spacing="2" fill="#8b949e">✦  Thanks for visiting  ✦</text></g>')
+             '<text x="450" y="198" text-anchor="middle" font-size="12" letter-spacing="2" fill="#8b949e">✦  感谢来访  ✦</text></g>')
 
     def wrap(inner):
         # extra headroom above the grass so the (now larger) cat can jump up into frame
-        return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -78 900 218" width="900" height="218">\n'
+        return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -78 900 296" width="900" height="296">\n'
                 '<title>garden footer</title>' + inner + '</svg>\n')
 
     day = wrap("".join(p))
@@ -736,12 +740,12 @@ def main():
         print(f"scene unchanged ({state}), nothing to do")
         return
     day, night = gen_sky(w, s)
-    open("sky.svg", "w").write(day)
-    open("sky-night.svg", "w").write(night)
+    open("sky.svg", "w", encoding="utf-8").write(day)
+    open("sky-night.svg", "w", encoding="utf-8").write(night)
     day, night = gen_footer(w, s)
-    open("footer.svg", "w").write(day)
-    open("footer-night.svg", "w").write(night)
-    open(STATE, "w").write(state + "\n")
+    open("footer.svg", "w", encoding="utf-8").write(day)
+    open("footer-night.svg", "w", encoding="utf-8").write(night)
+    open(STATE, "w", encoding="utf-8").write(state + "\n")
     print(f"scene rendered: {state}")
 
 
