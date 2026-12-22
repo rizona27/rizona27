@@ -25,6 +25,8 @@ PEACH = "#FBC7B3"
 # Sky caption labels: weather & season in Chinese, location code stays "SZ"
 WEATHER_ZH = {"clear": "晴", "clouds": "多云", "rain": "雨", "snow": "雪", "fog": "雾", "storm": "雷暴"}
 SEASON_ZH = {"spring": "春", "summer": "夏", "autumn": "秋", "winter": "冬"}
+# Shared font stack: Latin UI face first, then CJK fallbacks (macOS / Windows / Linux)
+FONT = "Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans SC, Ubuntu, Helvetica, Arial, sans-serif"
 
 # ---------------- night support ----------------
 NIGHT_MAP = {
@@ -591,7 +593,7 @@ def gen_sky(w, s):
 
     def wrap(inner):
         return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" width="900" height="70" '
-                'font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif">\n<title>sky</title>' + inner + '</svg>\n')
+                f'font-family="{FONT}">\n<title>sky</title>' + inner + '</svg>\n')
 
     day = wrap("".join(base))
     night = wrap(stars(9, 30, 870, 8, 58, 11) + nightify("".join(base)))
@@ -714,7 +716,7 @@ def gen_footer(w, s):
 
     def wrap(inner):
         # extra headroom above the grass so the (now larger) cat can jump up into frame
-        return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -78 900 296" width="900" height="296">\n'
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -78 900 296" width="900" height="296" font-family="{FONT}">\n'
                 '<title>garden footer</title>' + inner + '</svg>\n')
 
     day = wrap("".join(p))
