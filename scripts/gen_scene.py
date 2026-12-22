@@ -27,6 +27,8 @@ WEATHER_ZH = {"clear": "晴", "clouds": "多云", "rain": "雨", "snow": "雪", 
 SEASON_ZH = {"spring": "春", "summer": "夏", "autumn": "秋", "winter": "冬"}
 # Shared font stack: Latin UI face first, then CJK fallbacks (macOS / Windows / Linux)
 FONT = "Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans SC, Ubuntu, Helvetica, Arial, sans-serif"
+# Footer greeting: Source Han Serif (思源宋体) for a storybook garden feel
+FOOTER_FONT = "Noto Serif SC, Source Han Serif SC, Source Han Serif CN, Songti SC, STSong, SimSun, serif"
 
 # ---------------- night support ----------------
 NIGHT_MAP = {
@@ -716,7 +718,7 @@ def gen_footer(w, s):
 
     def wrap(inner):
         # extra headroom above the grass so the (now larger) cat can jump up into frame
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -78 900 296" width="900" height="296" font-family="{FONT}">\n'
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -78 900 296" width="900" height="296" font-family="{FOOTER_FONT}">\n'
                 '<title>garden footer</title>' + inner + '</svg>\n')
 
     day = wrap("".join(p))
