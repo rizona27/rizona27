@@ -28,7 +28,7 @@
 <!-- ============ Stats ============ -->
 <div align="center">
 
-<img height="170em" src="https://github-readme-streak-stats.herokuapp.com/?user=rizona27&hide_border=true&background=00000000&ring=667eea&fire=a855f7&currStreakLabel=667eea&sideLabels=888888&dates=AAAAAA&currStreakNum=555555&sideNums=555555" />
+<img height="170em" src="https://streak-stats.demolab.com/?user=rizona27&hide_border=true&background=00000000&ring=667eea&fire=a855f7&currStreakLabel=667eea&sideLabels=888888&dates=AAAAAA&currStreakNum=555555&sideNums=555555&locale=zh_Hans" />
 
 </div>
 
