@@ -4,8 +4,10 @@ Runs in CI every few hours. Deterministic per (weather, season) so unchanged sta
 
 Usage: gen_scene.py [--weather clear|clouds|rain|snow|fog|storm] [--season spring|summer|autumn|winter] [--force]
 """
+import base64
 import json
 import math
+import os
 import random
 import re
 import sys
@@ -27,8 +29,24 @@ WEATHER_ZH = {"clear": "晴", "clouds": "多云", "rain": "雨", "snow": "雪", 
 SEASON_ZH = {"spring": "春", "summer": "夏", "autumn": "秋", "winter": "冬"}
 # Shared font stack: Latin UI face first, then CJK fallbacks (macOS / Windows / Linux)
 FONT = "Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans SC, Ubuntu, Helvetica, Arial, sans-serif"
-# Footer greeting: Source Han Serif (思源宋体) for a storybook garden feel
+# Footer greeting: Source Han Serif (思源宋体) for a storybook garden feel.
+# The 400-weight subset (感谢来访) is embedded as base64 WOFF2 so every viewer
+# sees the same face; the rest of the stack is only a fallback.
 FOOTER_FONT = "Noto Serif SC, Source Han Serif SC, Source Han Serif CN, Songti SC, STSong, SimSun, serif"
+FOOTER_FONT_FILE = "assets/fonts/NotoSerifSC-Regular-subset.woff2"
+
+
+def footer_font_face():
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), FOOTER_FONT_FILE)
+    try:
+        b64 = base64.b64encode(open(path, "rb").read()).decode("ascii")
+    except OSError:
+        return ""
+    return ("<style>@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:400;"
+            f"src:url(data:font/woff2;base64,{b64}) format('woff2');}}</style>")
+
+
+_FOOTER_FACE = footer_font_face()
 
 # ---------------- night support ----------------
 NIGHT_MAP = {
@@ -719,7 +737,7 @@ def gen_footer(w, s):
     def wrap(inner):
         # extra headroom above the grass so the (now larger) cat can jump up into frame
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -78 900 296" width="900" height="296" font-family="{FOOTER_FONT}">\n'
-                '<title>garden footer</title>' + inner + '</svg>\n')
+                '<title>garden footer</title>' + _FOOTER_FACE + inner + '</svg>\n')
 
     day = wrap("".join(p))
     night = wrap(stars(9, 20, 880, 8, 52, 13) + nightify("".join(p)))
